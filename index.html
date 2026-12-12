@@ -184,9 +184,14 @@ var PRESSURES = [
 ];
 var CONTEXTS = [
  ["kids","Kids in public school",""],
- ["elderly","Elderly or pregnant family member",""],
- ["solo","Just myself",""],
- ["employer","Employer of 1 to 5 people",""]
+ ["privatekids","Kids in private school",""],
+ ["partner","Partner or spouse","We run the house together"],
+ ["elderly","Elderly parent I support",""],
+ ["pregnant","Pregnant, me or family",""],
+ ["chronic","Family member often ill","Chronic illness or disability"],
+ ["rent","I pay rent",""],
+ ["employer","I employ 1 to 5 people",""],
+ ["solo","Just myself","Nobody depends on me"]
 ];
 var METHOD = "<p>Source: The Obi-Kwankwaso Plan for Government, 2027-2031, published Dec 8, 2026. This is an independent civic summary, not affiliated with NDC.</p><p>We read the 80-page manifesto and picked 43 commitments that touch a household directly. Each card shows the pillar, the promise in plain English, the plan's own 2026 baseline and 2031 target, and one line on how they pay or how you verify.</p><p>If the plan makes a promise with no number, the card says: Directional, no figure stated in the plan. We never invent a naira saving.</p><p>Every result also has a fine-print section: what the plan did not quantify for your profile, such as no petrol pump-price target, no electricity tariff bands, no naira exchange-rate target, no minimum-wage figure, no MSME loan rate, no aggregate jobs target and no rent cap.</p><p>One inconsistency to know: debt interest is below 35% of revenue in Pillar 3 and the scorecard, but a below 30% placeholder appears in the fiscal rules. We use 35%.</p><p>Your three taps never leave your phone. There are no accounts and no tracking of your answers.</p>";
 var state = {step:0, persona:null, pressures:[], contexts:[]};
@@ -198,7 +203,7 @@ function renderStep(){
   var steps=[
     {label:"Step 1 of 3",q:"Who are you?",options:PERSONAS,key:"persona"},
     {label:"Step 2 of 3",q:"What presses your house most?",hint:"Pick up to 3, biggest first. Your first pick is your number one.",options:PRESSURES,key:"pressures",multi:true,max:3},
-    {label:"Step 3 of 3",q:"Your household?",hint:"Pick all that apply.",options:CONTEXTS,key:"contexts",multi:true}
+    {label:"Step 3 of 3",q:"Who depends on you?",hint:"Your house and the people on your pocket. Pick up to 3.",options:CONTEXTS,key:"contexts",multi:true,max:3}
   ];
   var s=steps[state.step];
   $("stepLabel").textContent=s.label;document.querySelectorAll("#dots span").forEach(function(d,i){d.className=i<=state.step?"on":""});
@@ -261,7 +266,7 @@ $("restartBtn").onclick=function(){$("sharebar").classList.add("hidden");state={
 var PRIORITY={
  pressure:{food:["food-inflation","food-basket","food-insecurity","school-meal","tractors"],fuel:["grid-power","metering","refining","pump-levies","cng","no-electricity"],school:["free-exams","school-meal","out-of-school","student-loans","education-budget"],hospital:["out-of-pocket","insurance","antenatal","trauma","health-budget"],business:["msme-finance","single-return","tax-floor","industrial-parks","idice","artisan-cert","bank-agriculture"],data:["data-tax","data-basket","internet-users","online-services","digital-skills"]},
  persona:{shopowner:["single-return","industrial-parks","msme-finance","tax-floor","metering"],jobseeker:["digital-skills","idice","manufacturing","data-basket","student-loans"],driver:["cng","msme-finance","metering","trauma","artisan-cert"],healthworker:["health-pay","health-budget","antenatal","insurance","out-of-pocket"],teacher:["teacher-housing","education-budget","health-budget","school-meal","out-of-school"],retiree:["pensions","insurance","out-of-pocket","food-basket","trauma"],trader:["single-return","msme-finance","industrial-parks","tax-floor","metering"],farmer:["irrigation","tractors","bank-agriculture","certified-seed","police"],salary:["tax-floor","wage-review","pensions","metering","manufacturing"],student:["free-exams","student-loans","digital-skills","idice","data-basket","manufacturing"],artisan:["artisan-cert","cng","msme-finance","metering","trauma"],healthteacher:["health-pay","health-budget","teacher-housing","education-budget","antenatal"],parent:["school-meal","antenatal","pensions","food-basket","insurance","police"]},
- context:{kids:["school-meal","free-exams","out-of-school","food-basket"],elderly:["antenatal","insurance","pensions","out-of-pocket"],solo:["data-basket","metering","tax-floor","trauma"],employer:["msme-finance","industrial-parks","single-return","cng"]}
+ context:{kids:["school-meal","free-exams","out-of-school","food-basket"],privatekids:["education-budget","out-of-school","school-meal"],partner:["tax-floor","metering","food-basket"],elderly:["pensions","insurance","out-of-pocket"],pregnant:["antenatal","maternal","insurance"],chronic:["insurance","out-of-pocket","health-budget","trauma"],rent:["metering","grid-power","tax-floor"],solo:["data-basket","metering","tax-floor","trauma"],employer:["msme-finance","industrial-parks","single-return","cng"]}
 };
 function byId(id){for(var i=0;i<DATA.commitments.length;i++){if(DATA.commitments[i].id===id)return DATA.commitments[i]}return null}
 function pickPriority(ids,filter,used,limit){
@@ -282,10 +287,10 @@ function renderResult(){
   state.pressures.slice(1).forEach(function(p){
     add(pickPriority(PRIORITY.pressure[p],function(c){return c.pressures.indexOf(p)>=0},used,1));
   });
-  add(pickPriority(PRIORITY.persona[state.persona],function(c){return c.personas.indexOf(state.persona)>=0},used,state.pressures.length>=3?1:2));
   state.contexts.forEach(function(cx){
-    if(lines.length<7)add(pickPriority(PRIORITY.context[cx],function(c){return c.contexts.indexOf(cx)>=0},used,1));
+    if(lines.length<6)add(pickPriority(PRIORITY.context[cx],function(c){return c.contexts.indexOf(cx)>=0},used,1));
   });
+  add(pickPriority(PRIORITY.persona[state.persona],function(c){return c.personas.indexOf(state.persona)>=0},used,Math.min(2,Math.max(1,7-lines.length))));
   if(lines.length<5){
     var ids=PRIORITY.persona[state.persona].slice();
     state.pressures.forEach(function(p){ids=ids.concat(PRIORITY.pressure[p])});

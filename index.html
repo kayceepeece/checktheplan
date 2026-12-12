@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CheckThePlan: What the Obi-Kwankwaso plan means for your house</title>
-<meta name="description" content="80 pages. 12 pillars. Three taps to see the exact numbers in the Obi-Kwankwaso 2027-2031 plan that hit your household, and what the plan does not specify. Independent civic summary, not affiliated with NDC.">
+<meta name="description" content="See what the Obi-Kwankwaso 2027-2031 plan changes in your house. Independent civic summary, not affiliated with NDC.">
 <meta property="og:title" content="CheckThePlan: What actually changes in your house?">
-<meta property="og:description" content="Three taps. The exact baseline-to-target numbers in the 80-page plan that hit your household, plus what it does not specify.">
+<meta property="og:description" content="Three taps. The exact baseline-to-target numbers in the 80-page plan that hit your household.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#114729">
 <meta property="og:image" content="https://checktheplan.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CheckThePlan: What actually changes in your house?">
-<meta name="twitter:description" content="Three taps. Exact numbers from the 80-page plan for your household, plus what it does not specify.">
+<meta name="twitter:description" content="Three taps. Exact numbers from the 80-page plan for your household.">
 <meta name="twitter:image" content="https://checktheplan.pages.dev/og.png">
 <style>
 *{box-sizing:border-box}
@@ -125,7 +125,7 @@ h3{font-size:17px;margin:22px 0 6px;color:var(--green)}
   padding:6px 10px;font-size:12px;line-height:1.35;color:var(--muted);
   display:flex;align-items:center;gap:6px;min-height:30px;
 }
-.slip-tag{
+.slip-tag{display:none;
   font-family:var(--mono);font-size:10px;font-weight:800;color:var(--terra);
   text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto;
 }
@@ -368,12 +368,12 @@ footer a{display:inline-block;padding:7px 0}
 <main class="wrap">
   <header class="masthead">
     <p class="brand">CheckThePlan</p>
-    <span class="kicker">80 pages | Independent audit</span>
+    
   </header>
 
   <section id="intro" class="intro">
     <h1>Build your house. Check the 2027-2031 plan.</h1>
-    <p class="lede">Three taps, no typing. See what the Obi-Kwankwaso plan changes in your compound, and the one question it did not answer. Nothing leaves your phone.</p>
+    <p class="lede">See what the 2027-2031 plan changes in your compound.</p>
   </section>
 
   <!-- Living Nigerian Compound Stage (Shared across all steps and Result) -->
@@ -384,7 +384,7 @@ footer a{display:inline-block;padding:7px 0}
     </div>
     <div class="ledger-bar">
       <div class="ledger-left">
-        <p id="houseTitle" class="house-name">Empty Compound</p>
+        <p id="houseTitle" class="house-name"></p>
       </div>
       <div class="count-chip" aria-live="polite">
         <span id="liveCount" class="count-num">0</span>
@@ -394,7 +394,7 @@ footer a{display:inline-block;padding:7px 0}
     <div id="tagRibbon" class="tag-ribbon" aria-label="Selected pressures and household"></div>
     <div class="slip" id="liveSlip" aria-live="polite">
       <span class="slip-tag" id="slipTag">Gate</span>
-      <span class="slip-text slip-empty" id="slipText">Tap who you are below to open the compound gate.</span>
+      <span class="slip-text slip-empty" id="slipText"></span>
     </div>
   </section>
 
@@ -410,7 +410,7 @@ footer a{display:inline-block;padding:7px 0}
     <p id="limitNote" class="limit-note hidden" role="status"></p>
     <div id="options"></div>
     <details id="methodFlow">
-      <summary>How this works and where the numbers come from</summary>
+      <summary>Sources</summary>
       <div class="method"></div>
     </details>
   </section>
@@ -418,25 +418,22 @@ footer a{display:inline-block;padding:7px 0}
   <!-- Final Stamped Receipt & Share Card -->
   <section id="result" class="hidden">
     <h2 id="resultTitle" tabindex="-1">Your household receipt</h2>
-    <div id="badges" class="badge-row"></div>
-    <p class="note">Source: The Obi-Kwankwaso Plan for Government, 2027-2031, published Dec 8, 2026. Baselines are the plan's own 2026 figures. Targets are its end-of-term goals.</p>
+    <div id="badges" class="badge-row" style="display:none"></div>
     <div class="receipt"><div class="stamp">Checked</div><div id="sections"></div></div>
-    <h3>Your WhatsApp share card</h3>
-    <p class="note">One image with your compound, your five changes, and the question to ask them. Built on your phone, nothing uploaded.</p>
+    
     <img id="cardPreview" alt="Preview of your WhatsApp share card">
-    <button type="button" class="copy-text-btn" id="copyTextBtn">Copy plain-text summary for WhatsApp</button>
+    <button type="button" class="copy-text-btn" id="copyTextBtn">Copy text for WhatsApp</button>
     <p class="status" id="shareStatus" role="status"></p>
     <details id="methodResult">
-      <summary>How this works and where the numbers come from</summary>
+      <summary>Sources</summary>
       <div class="method"></div>
     </details>
   </section>
 
   <footer>
-    <p><strong>Independent civic summary, not affiliated with NDC.</strong> Built from the published manifesto text. Every figure is the plan's own baseline or target. Where the plan gives no number, this page says so.</p>
-    <p>Zero personal data collected: no name, email, phone, state or income. Your three taps stay on your phone.</p>
-    <p><a href="https://github.com/kayceepeece/checktheplan/issues/new?title=Correction%3A%20&body=Card%20title%3A%0AManifesto%20page%20number%3A%0AWhat%20is%20wrong%3A%0A" target="_blank" rel="noopener">Spot an error? Report it with the page number</a></p>
-    <p><a href="#" id="methodLink">Methodology and sources</a></p>
+    <p><strong>Independent civic summary, not affiliated with NDC.</strong></p>
+    <p>Zero personal data collected.</p>
+    <p><a href="https://github.com/kayceepeece/checktheplan/issues/new?title=Correction%3A%20&body=Card%20title%3A%0AManifesto%20page%20number%3A%0AWhat%20is%20wrong%3A%0A" target="_blank" rel="noopener">Correction?</a></p>
     <p>Built by Kaycee. Election: Saturday, Jan 16, 2027.</p>
   </footer>
 </main>
@@ -534,7 +531,7 @@ var FINE_SHORT = {
  data:"No naira price per gigabyte stated."
 };
 
-var METHOD = "<p>Source: The Obi-Kwankwaso Plan for Government, 2027-2031, published Dec 8, 2026. This is an independent civic summary, not affiliated with NDC.</p><p>We read the 80-page manifesto and picked 43 commitments that touch a household directly. Each card shows the pillar, the promise in plain English, the plan's own 2026 baseline and 2031 target, and one line on how they pay or how you verify.</p><p>If the plan makes a promise with no number, the card says: Directional, no figure stated in the plan. We never invent a naira saving.</p><p>Every result also has a fine-print section: what the plan did not quantify for your profile, such as no petrol pump-price target, no electricity tariff bands, no naira exchange-rate target, no minimum-wage figure, no MSME loan rate, no aggregate jobs target and no rent cap.</p><p>One inconsistency to know: debt interest is below 35% of revenue in Pillar 3 and the scorecard, but a below 30% placeholder appears in the fiscal rules. We use 35%.</p><p>Your three taps never leave your phone. There are no accounts and no tracking of your answers.</p>";
+var METHOD = "<p>Source: The Obi-Kwankwaso Plan for Government, 2027-2031, published Dec 8, 2026. This is an independent civic summary, not affiliated with NDC.</p><p>We read the 80-page manifesto and picked 43 commitments that touch a household directly. Each card shows the pillar, the promise in plain English, the plan's own 2026 baseline and 2031 target, and one line on how they pay or how you verify.</p>";
 
 var PRIORITY = {
  pressure:{food:["food-inflation","food-basket","food-insecurity","school-meal","tractors"],fuel:["grid-power","metering","refining","pump-levies","cng","no-electricity"],school:["free-exams","school-meal","out-of-school","student-loans","education-budget"],hospital:["out-of-pocket","insurance","antenatal","trauma","health-budget"],business:["msme-finance","single-return","tax-floor","industrial-parks","idice","artisan-cert","bank-agriculture"],data:["data-tax","data-basket","internet-users","online-services","digital-skills"]},
@@ -879,7 +876,7 @@ function buildCompoundSVG(st, animateDiff){
   var skyFill = lit ? "#fbf0d9" : "#efeadd";
   var winFill = lit ? "#fde68a" : "#dde2dc";
   var doorFill = lit ? "#e8f3ec" : "#0e3a20";
-  var plaqueText = lit ? (HOUSE_PLAQUE[st.persona] || "YOUR HOUSE") : "TAP BELOW TO OPEN";
+  var plaqueText = lit ? (HOUSE_PLAQUE[st.persona] || "YOUR HOUSE") : "";
   var personaNew = animateDiff && st.persona !== ui.prevPersona && lit;
 
   var sunHTML = lit
@@ -998,7 +995,7 @@ function updateSlip(audit, triggerType, triggerKey){
   var tagEl = $("slipTag"), textEl = $("slipText");
   if(!audit.lines.length){
     tagEl.textContent = "Gate";
-    textEl.textContent = "Tap who you are below to open the compound gate.";
+    textEl.textContent = "";
     textEl.className = "slip-text slip-empty";
     ui.lastSlipId = null;
     return;
@@ -1029,7 +1026,7 @@ function updateHouseStage(opts){
   opts = opts || {};
   var audit = computeAudit(state);
   $("houseSvgMount").innerHTML = buildCompoundSVG(state, !!opts.animate);
-  $("houseTitle").textContent = state.persona ? (HOUSE_NAMES[state.persona] || "Your House") : "Empty Compound";
+  $("houseTitle").textContent = state.persona ? (HOUSE_NAMES[state.persona] || "Your House") : "";
   var count = audit.lines.length;
   animateCounter(count);
   $("liveCountLabel").textContent = count === 1 ? "change found" : "changes found";
@@ -1069,8 +1066,8 @@ function syncTabs(){
   t0.className = "tab" + (state.step===0 ? " active" : (state.persona ? " done" : ""));
   t1.className = "tab" + (state.step===1 ? " active" : (state.pressures.length ? " done" : ""));
   t2.className = "tab" + (state.step===2 ? " active" : (state.contexts.length ? " done" : ""));
-  t0.textContent = state.persona ? "1. " + label(PERSONAS,state.persona).split(" ")[0] : "1. Who";
-  t1.textContent = state.pressures.length ? "2. Bills ("+state.pressures.length+")" : "2. Pressures";
+  t0.textContent = "1. Who";
+  t1.textContent = state.pressures.length ? "2. Pressures ("+state.pressures.length+")" : "2. Pressures";
   t2.textContent = state.contexts.length ? "3. House ("+state.contexts.length+")" : "3. House";
   t1.disabled = !state.persona;
   t2.disabled = !(state.persona && state.pressures.length);
@@ -1088,9 +1085,9 @@ function setScreen(scr){
 }
 
 var STEPS = [
-  {q:"Who are you?",hint:"Tap your role to open the gate and put yourself in the doorway.",options:PERSONAS,key:"persona"},
-  {q:"What presses your house most?",hint:"Pick up to 3, biggest first. Each one drops into your compound.",options:PRESSURES,key:"pressures",multi:true,max:3},
-  {q:"Who depends on you?",hint:"Add up to 3 people or realities on your pocket.",options:CONTEXTS,key:"contexts",multi:true,max:3}
+  {q:"Who are you?",hint:"",options:PERSONAS,key:"persona"},
+  {q:"What presses your house most?",hint:"Pick up to 3, biggest first.",options:PRESSURES,key:"pressures",multi:true,max:3},
+  {q:"Who depends on you?",hint:"",options:CONTEXTS,key:"contexts",multi:true,max:3}
 ];
 
 function renderStep(pushHist){
@@ -1134,7 +1131,7 @@ function renderStep(pushHist){
         b.classList.toggle("rank1", s.key==="pressures" && idx===0);
         b.setAttribute("aria-pressed", idx>=0 ? "true" : "false");
         var mark = idx>=0 ? (s.key==="pressures" ? '<span class="rank">'+(idx+1)+'</span>' : '<span class="tick">&#10003;</span>') : "";
-        b.innerHTML = mark + o[1] + (o[2] ? "<small>"+o[2]+"</small>" : "");
+        b.innerHTML = mark + o[1];
       } else {
         var active = state.persona === o[0];
         b.classList.toggle("selected", active);
@@ -1150,9 +1147,9 @@ function renderStep(pushHist){
       var ready = state[s.key].length > 0;
       contBtn.disabled = !ready;
       if(state.step===2){
-        contBtn.textContent = ready ? "Open my stamped receipt" : "Pick at least 1 person or situation";
+        contBtn.textContent = "Open receipt";
       } else {
-        contBtn.textContent = ready ? "Next: Who depends on you ("+state[s.key].length+" picked)" : "Pick at least 1 pressure";
+        contBtn.textContent = "Next";
       }
     }
     syncTabs();
@@ -1162,7 +1159,7 @@ function renderStep(pushHist){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "btn";
-    b.innerHTML = o[1] + (o[2] ? "<small>"+o[2]+"</small>" : "");
+    b.innerHTML = o[1];
     btnMap.push({el:b, opt:o});
     b.onclick = function(){
       $("limitNote").classList.add("hidden");
@@ -1191,8 +1188,8 @@ function renderStep(pushHist){
           if(s.max && arr.length >= s.max){
             var ln = $("limitNote");
             ln.textContent = s.key==="pressures"
-              ? "3 pressures already in your compound. Tap any selected pressure to swap it."
-              : "3 household picks already added. Tap any selected item to swap it.";
+              ? "3 picked. Tap one to swap."
+              : "3 picked. Tap one to swap.";
             ln.classList.remove("hidden");
             return;
           }
@@ -1247,11 +1244,9 @@ function renderResult(pushHist){
   var html = current.lines.map(function(c){
     return '<div class="ba"><div class="lab">'+c.label+'</div><p class="today"><strong>Today</strong> '+c.today+'</p><p class="plan"><strong>Plan</strong> '+c.change+'</p></div>';
   }).join("");
-  html += '<div class="fine"><h4>But ask them this</h4><p>'+current.fine[0]+'</p></div>';
-  html += '<details><summary>See the receipts: exact figures and pillars</summary>'
-    + current.lines.concat(current.macro).map(cardHTML).join("")
-    + '<div class="fine"><h4>Not specified in the plan</h4>'+current.fine.map(function(f){return "<p>"+f+"</p>"}).join("")+'</div></details>';
-  html += '<div class="edit-row"><button type="button" class="changebtn" data-step="0">Change who I am</button><button type="button" class="changebtn" data-step="1">Change pressures</button><button type="button" class="changebtn" data-step="2">Change household</button></div>';
+  html += '<details><summary>Receipts</summary>'
+    + current.lines.concat(current.macro).map(cardHTML).join("")+'</details>';
+  html += '<div class="edit-row"><button type="button" class="changebtn" data-step="0">Who</button><button type="button" class="changebtn" data-step="1">Pressures</button><button type="button" class="changebtn" data-step="2">House</button></div>';
   $("sections").innerHTML = html;
 
   document.querySelectorAll(".changebtn").forEach(function(btn){
@@ -1570,7 +1565,7 @@ function drawCard(){
   x.fillText("CHECKTHEPLAN", 44, 42);
   x.textAlign = "right";
   x.fillStyle = "#f5b82e";
-  x.fillText("2027-2031 HOUSEHOLD AUDIT", 1036, 42);
+  
   x.textAlign = "left";
 
   /* Left: Full Custom Compound Diorama (514 x 246, exact 360:172 aspect) */
@@ -1619,7 +1614,7 @@ function drawCard(){
   x.textAlign = "left";
 
   /* White Paper Receipt Sheet (y: 350..1076) */
-  rrect(x, 44, 350, 992, 726, 10);
+  rrect(x, 44, 350, 992, 880, 10);
   x.fillStyle = "#ffffff";
   x.fill();
   x.strokeStyle = "#d8d0be";
@@ -1627,7 +1622,7 @@ function drawCard(){
   x.stroke();
 
   /* Five Today-vs-Plan rows with strict 141px vertical budget each */
-  var rowCap = 141;
+  var rowCap = 168;
   current.five.forEach(function(c, idx){
     var startY = 386 + idx * rowCap;
     var y = startY;
@@ -1636,11 +1631,11 @@ function drawCard(){
     x.fillText(c.label.toUpperCase(), 74, y);
     y += 27;
     x.fillStyle = "#4c5a52";
-    x.font = "500 22px system-ui, Arial, sans-serif";
-    y = wrapText(x, "Today: " + c.today, 74, y, 932, 26, 2);
+    x.font = "500 24px system-ui, Arial, sans-serif";
+    y = wrapText(x, "Today: " + c.today, 74, y, 932, 29, 2);
     x.fillStyle = "#14201a";
-    x.font = "700 23px system-ui, Arial, sans-serif";
-    y = wrapText(x, "Plan: " + c.change, 74, y + 2, 932, 27, 2);
+    x.font = "700 25px system-ui, Arial, sans-serif";
+    y = wrapText(x, "Plan: " + c.change, 74, y + 3, 932, 30, 2);
     if(idx < current.five.length - 1){
       var divY = startY + rowCap - 24;
       x.strokeStyle = "#e4decb";
@@ -1648,24 +1643,6 @@ function drawCard(){
       x.beginPath();x.moveTo(74, divY);x.lineTo(1006, divY);x.stroke();
     }
   });
-
-  /* Amber Reality Check Box (y: 1092..1228) */
-  var gapY = 1092;
-  rrect(x, 44, gapY, 992, 136, 14);
-  x.fillStyle = "#fff2d1";
-  x.fill();
-  x.strokeStyle = "#d89614";
-  x.lineWidth = 3;
-  x.stroke();
-  x.fillStyle = "#d89614";
-  x.fillRect(46, gapY + 1, 988, 7);
-
-  x.fillStyle = "#5e3e00";
-  x.font = "900 20px ui-monospace, Menlo, monospace";
-  x.fillText("BUT ASK THEM THIS  (NOT SPECIFIED IN THE PLAN)", 74, gapY + 42);
-  x.fillStyle = "#3c2700";
-  x.font = "700 26px system-ui, Arial, sans-serif";
-  wrapText(x, FINE_SHORT[state.pressures[0]] || current.fine[0], 74, gapY + 80, 932, 31, 2);
 
   /* Footer (y: 1246..1336) */
   var host = location.hostname || "checktheplan.pages.dev";
@@ -1700,7 +1677,7 @@ function drawCard(){
 }
 
 function caption(){
-  return "I built my house on CheckThePlan (" + label(PERSONAS,state.persona) + ", top pressure: " + label(PRESSURES,state.pressures[0]) + ") to check the Obi-Kwankwaso 2027-2031 plan. Three taps, exact figures, plus what the plan did not specify. " + location.href;
+  return "I built my house on CheckThePlan (" + label(PERSONAS,state.persona) + ", top pressure: " + label(PRESSURES,state.pressures[0]) + ") to check the Obi-Kwankwaso 2027-2031 plan. Three taps, exact figures. " + location.href;
 }
 
 function whatsappText(){
@@ -1715,9 +1692,7 @@ function whatsappText(){
     lines.push("Plan: " + c.change);
     lines.push("");
   });
-  lines.push("*But ask them this:* " + (FINE_SHORT[state.pressures[0]] || current.fine[0]));
-  lines.push("");
-  lines.push("Build your own house (free, zero data): " + (location.href || "https://checktheplan.pages.dev"));
+  lines.push("Build your own house: " + (location.href || "https://checktheplan.pages.dev"));
   return lines.join("\n");
 }
 
@@ -1758,7 +1733,7 @@ $("restartBtn").onclick = function(){
   window.scrollTo(0,0);
 };
 
-$("methodLink").onclick = function(ev){
+if($("methodLink")) $("methodLink").onclick = function(ev){
   ev.preventDefault();
   var d = state.screen==="result" ? $("methodResult") : $("methodFlow");
   d.open = true;
@@ -1769,7 +1744,7 @@ $("copyTextBtn").onclick = function(){
   var txt = whatsappText();
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){
-      $("shareStatus").textContent = "Plain-text summary copied. Open WhatsApp and paste it into any chat.";
+      $("shareStatus").textContent = "Copied.";
     }).catch(function(){
       $("shareStatus").textContent = "Could not copy automatically. Screenshot your receipt or tap Save PNG.";
     });
